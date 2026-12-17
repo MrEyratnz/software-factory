@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with: { node-version: 22 }
       # Validate the artifact release-please is about to tag, on this exact
       # commit — before any tag or GitHub Release exists for it.
@@ -94,7 +94,7 @@ jobs:
       # src/strategies/base.ts (buildRelease: `sha: mergedPullRequest.sha`)
       # and src/manifest.ts (findMergedReleasePullRequests via
       # this.github.pullRequestIterator(this.targetBranch, ...)).
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5
         id: release
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with: { node-version: 22 }
       # Smoke the ACTUAL released artifact: validate it as a plugin, and boot the
       # bundled connector over stdio asserting the expected tools are advertised.
